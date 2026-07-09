@@ -1,0 +1,213 @@
+{
+  "info": {
+    "name": "Event & Session Management System",
+    "description": "All API endpoints for the Event & Session Management System, plus a valid registration scenario and edge cases (duplicate registration, time overlap, session outside the event range) that each return 400. Base URL variable: {{baseUrl}} (default http://localhost:5234).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5234" }
+  ],
+  "item": [
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Create event (POST /api/event)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevOps Summit 2026\",\n  \"description\": \"A one-day summit on CI/CD and cloud operations.\",\n  \"startDate\": \"2026-09-10T09:00:00\",\n  \"endDate\": \"2026-09-10T18:00:00\",\n  \"location\": \"Haifa\",\n  \"eventType\": \"Conference\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/event", "host": ["{{baseUrl}}"], "path": ["api", "event"] },
+            "description": "Creates a new event. Returns 201 with the created entity including its generated id."
+          }
+        },
+        {
+          "name": "Get schedule (GET /api/event/schedule)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/event/schedule", "host": ["{{baseUrl}}"], "path": ["api", "event", "schedule"] },
+            "description": "Returns all events sorted by start date."
+          }
+        },
+        {
+          "name": "Get event by id (GET /api/event/1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/event/1", "host": ["{{baseUrl}}"], "path": ["api", "event", "1"] },
+            "description": "Returns a single event including all of its sessions (chronological)."
+          }
+        },
+        {
+          "name": "Update event (PUT /api/event/1)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Modern Tech Conference 2026 (updated)\",\n  \"description\": \"Updated description.\",\n  \"startDate\": \"2026-06-15T09:00:00\",\n  \"endDate\": \"2026-06-15T17:00:00\",\n  \"location\": \"Expo Tel Aviv\",\n  \"eventType\": \"Conference\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/event/1", "host": ["{{baseUrl}}"], "path": ["api", "event", "1"] },
+            "description": "Updates an event. Rejected (400) if new dates would push an existing session out of range."
+          }
+        },
+        {
+          "name": "Add session to event (POST /api/event/1/session)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Serverless Patterns\",\n  \"description\": \"Event-driven serverless design.\",\n  \"speakerName\": \"Eng. Noa Bar\",\n  \"startTime\": \"2026-06-15T12:00:00\",\n  \"endTime\": \"2026-06-15T13:00:00\",\n  \"roomName\": \"Hall C\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/event/1/session", "host": ["{{baseUrl}}"], "path": ["api", "event", "1", "session"] },
+            "description": "Adds a session to event 1. Session times must be inside the event's date range."
+          }
+        },
+        {
+          "name": "Get event weather (GET /api/event/2/weather)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/event/2/weather", "host": ["{{baseUrl}}"], "path": ["api", "event", "2", "weather"] },
+            "description": "Weather from Open-Meteo for the event's location + start date, cached in memory for 5 minutes. Includes clothing tips. Call twice to see the cache HIT in the server logs."
+          }
+        },
+        {
+          "name": "Delete event (DELETE /api/event/99)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/event/99", "host": ["{{baseUrl}}"], "path": ["api", "event", "99"] },
+            "description": "Deletes an event; its sessions and registrations are removed by cascade. (Use a disposable id created via 'Create event'.)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sessions",
+      "item": [
+        {
+          "name": "Register user to session (POST /api/session/3/register)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"userId\": 4\n}" },
+            "url": { "raw": "{{baseUrl}}/api/session/3/register", "host": ["{{baseUrl}}"], "path": ["api", "session", "3", "register"] },
+            "description": "VALID scenario: registers user 4 to session 3 (festival opening act). Expect 200."
+          }
+        },
+        {
+          "name": "Registered users (GET /api/session/1/user)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/session/1/user", "host": ["{{baseUrl}}"], "path": ["api", "session", "1", "user"] },
+            "description": "Returns names + emails of users registered to session 1."
+          }
+        },
+        {
+          "name": "Update session (PUT /api/session/1)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Introduction to AI in Cloud (updated)\",\n  \"description\": \"Updated keynote.\",\n  \"speakerName\": \"Dr. John Doe\",\n  \"startTime\": \"2026-06-15T09:30:00\",\n  \"endTime\": \"2026-06-15T10:30:00\",\n  \"roomName\": \"Hall A\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/session/1", "host": ["{{baseUrl}}"], "path": ["api", "session", "1"] },
+            "description": "Updates a session. Times must stay within the parent event's range."
+          }
+        },
+        {
+          "name": "Delete session (DELETE /api/session/99)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/session/99", "host": ["{{baseUrl}}"], "path": ["api", "session", "99"] },
+            "description": "Deletes a session and its registrations. (Use a disposable id created via 'Add session to event'.)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "All users (GET /api/user)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/user", "host": ["{{baseUrl}}"], "path": ["api", "user"] },
+            "description": "Returns all users (the client uses this to let a person pick who registers)."
+          }
+        },
+        {
+          "name": "User schedule (GET /api/user/1/schedule)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/user/1/schedule", "host": ["{{baseUrl}}"], "path": ["api", "user", "1", "schedule"] },
+            "description": "Returns all sessions user 1 is registered to (with event context), sorted by start time."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Statistics",
+      "item": [
+        {
+          "name": "Stats (GET /api/stats)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/stats", "host": ["{{baseUrl}}"], "path": ["api", "stats"] },
+            "description": "Totals (events/sessions/users/registrations), average participants per session, and events grouped per month."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Edge cases (expect 400)",
+      "item": [
+        {
+          "name": "Duplicate registration -> 400",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"userId\": 1\n}" },
+            "url": { "raw": "{{baseUrl}}/api/session/1/register", "host": ["{{baseUrl}}"], "path": ["api", "session", "1", "register"] },
+            "description": "Register user 1 to session 1 twice. The second call returns 400 'User ... is already registered to session ...'."
+          }
+        },
+        {
+          "name": "Overlapping registration -> 400",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"userId\": 1\n}" },
+            "url": { "raw": "{{baseUrl}}/api/session/2/register", "host": ["{{baseUrl}}"], "path": ["api", "session", "2", "register"] },
+            "description": "If user 1 is already registered to session 1 (09:30-10:30) and you register them to a session whose time overlaps, the API returns 400 with a message naming both sessions. (Sessions 1 and 2 in the seed do not overlap; create an overlapping session via 'Add session to event' with startTime 2026-06-15T10:00:00 to reproduce.)"
+          }
+        },
+        {
+          "name": "Session outside event range -> 400",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Too Early\",\n  \"description\": \"Starts before the event opens.\",\n  \"speakerName\": \"N/A\",\n  \"startTime\": \"2026-06-15T08:00:00\",\n  \"endTime\": \"2026-06-15T08:30:00\",\n  \"roomName\": \"Hall A\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/event/1/session", "host": ["{{baseUrl}}"], "path": ["api", "event", "1", "session"] },
+            "description": "Event 1 runs 09:00-17:00. A session at 08:00 returns 400 'Session times must be within the event date range ...'."
+          }
+        }
+      ]
+    }
+  ]
+}

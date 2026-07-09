@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - Event &amp; Session Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <span class="brand">Event &amp; Session Management</span>
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="admin.html">Admin</a>
+                <a href="stats.html">Statistics</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div id="message"></div>
+        <section id="event-details"></section>
+
+        <section id="weather-section">
+            <h2>Weather</h2>
+            <div id="weather" class="weather-panel"></div>
+        </section>
+
+        <section>
+            <h2>Sessions</h2>
+            <div id="sessions" class="card-grid"></div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/event.js"></script>
+</body>
+</html>

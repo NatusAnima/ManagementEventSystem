@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Event &amp; Session Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <span class="brand">Event &amp; Session Management</span>
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="admin.html" class="active">Admin</a>
+                <a href="stats.html">Statistics</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>Admin</h1>
+
+        <section>
+            <h2 id="event-form-title">Create Event</h2>
+            <form id="event-form">
+                <input type="hidden" id="event-id">
+                <label for="event-title">Title</label>
+                <input type="text" id="event-title" required>
+                <label for="event-description">Description</label>
+                <textarea id="event-description" required></textarea>
+                <label for="event-start">Start Date</label>
+                <input type="datetime-local" id="event-start" required>
+                <label for="event-end">End Date</label>
+                <input type="datetime-local" id="event-end" required>
+                <label for="event-location">Location</label>
+                <input type="text" id="event-location" required>
+                <label for="event-type">Event Type</label>
+                <input type="text" id="event-type" required>
+                <button type="submit" id="event-submit">Create Event</button>
+                <button type="button" class="secondary" id="event-cancel" hidden>Cancel Edit</button>
+                <div id="event-form-message"></div>
+            </form>
+
+            <h2>Existing Events</h2>
+            <div id="events-message"></div>
+            <div id="events-list"></div>
+        </section>
+
+        <section>
+            <h2>Sessions Admin</h2>
+            <label for="session-event-select">Event</label>
+            <select id="session-event-select" style="max-width: 560px;">
+                <option value="">-- Select an event --</option>
+            </select>
+
+            <div id="session-area" hidden>
+                <h2 id="session-form-title">Add Session</h2>
+                <form id="session-form">
+                    <input type="hidden" id="session-id">
+                    <label for="session-title">Title</label>
+                    <input type="text" id="session-title" required>
+                    <label for="session-description">Description</label>
+                    <textarea id="session-description" required></textarea>
+                    <label for="session-speaker">Speaker Name</label>
+                    <input type="text" id="session-speaker" required>
+                    <label for="session-start">Start Time</label>
+                    <input type="datetime-local" id="session-start" required>
+                    <label for="session-end">End Time</label>
+                    <input type="datetime-local" id="session-end" required>
+                    <label for="session-room">Room Name</label>
+                    <input type="text" id="session-room" required>
+                    <button type="submit" id="session-submit">Add Session</button>
+                    <button type="button" class="secondary" id="session-cancel" hidden>Cancel Edit</button>
+                    <div id="session-form-message"></div>
+                </form>
+
+                <h2>Sessions of Selected Event</h2>
+                <div id="sessions-message"></div>
+                <div id="sessions-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
