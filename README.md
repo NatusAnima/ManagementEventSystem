@@ -254,34 +254,3 @@ Open `http://localhost:5013`. (Run both projects together; CORS is already open 
 Import `EventSystem.postman_collection.json`. It is organised into **Events / Sessions / Users / Statistics /
 Edge cases**. The *Edge cases* folder contains the required **valid scenario** (a successful registration) and the
 **edge cases** that return 400 (duplicate, overlap, out-of-range). Set the `baseUrl` variable if your port differs.
-
----
-
-## 11. Deliverables checklist
-- [x] Solution with **3 projects**: `DATA`, `WebApi`, `Client`.
-- [x] Updated **`DATABASE/EventSystem.sql`** (schema + 5 users).
-- [x] **Postman collection** with valid + edge-case requests.
-- [x] **Advanced-features documentation** (`docs/`).
-- [x] **GitHub** repository + `GitHubLink.txt`.
-- [x] This **README**.
-
----
-
-## 12. Defense cheat-sheet (likely questions)
-
-- **"Show me the three layers."** Controllers in `WebApi/Controllers`, business logic in `WebApi/Services`, data
-  access in `DATA/Repositories`. They talk only through interfaces, wired in `Program.cs`.
-- **"Where is the overlap logic?"** `SessionService.RegisterUserAsync` — the `requestedStart < existingEnd &&
-  requestedEnd > existingStart` check over the user's registered sessions.
-- **"How do you prevent duplicate registration?"** Service check (`IsUserRegisteredAsync`) **and** the composite
-  primary key `(SessionId, UserId)` in the DB.
-- **"Why DTOs?"** To avoid exposing EF entities, to shape exactly what the client needs, and to decouple the API
-  contract from the database model. Mapping is done by hand in the services.
-- **"How does caching work / why?"** `IMemoryCache` keyed by `location|date`, 5-minute expiry, to avoid repeated
-  Open-Meteo calls and speed up the server.
-- **"What happens when you delete an event?"** Its sessions and their registrations are removed automatically via
-  the `ON DELETE CASCADE` foreign keys.
-- **"Database-First vs Code-First?"** Database-First: the SQL schema is the source of truth; the entities +
-  `DbContext` were generated with `dotnet ef dbcontext scaffold`.
-- **"Where are errors handled?"** Every controller action wraps the service call in `try/catch`, logs via Serilog,
-  and returns `BadRequest(ex.Message)` (400) or `NotFound` (404).
