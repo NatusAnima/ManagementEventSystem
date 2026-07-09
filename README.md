@@ -74,7 +74,7 @@ ManagementSystem.sql         Original schema provided by the course (kept for re
 DATABASE/EventSystem.sql     Maintained schema + seed (5 users) — run THIS to create the DB
 EventSystem.postman_collection.json   All endpoints + valid + edge-case (400) requests
 GitHubLink.txt               Direct link to this repository
-docs/AdvancedFeatures.*      Documentation of the 4 advanced features (PDF/MD)
+docs/AdvancedFeatures.pdf    Documentation of the 4 advanced features (PDF; .md source alongside)
 README.md                    This file
 ```
 
@@ -211,7 +211,7 @@ event within 5 minutes make **zero** extra network calls.
 4. **Statistics dashboard** — `stats.html` + `/api/stats`: total events/sessions/users/registrations, average
    participants per session, and events grouped per month (LINQ `GroupBy`).
 
-(See `docs/AdvancedFeatures.*` for the write-up.)
+**Full write-up: [docs/AdvancedFeatures.pdf](docs/AdvancedFeatures.pdf)** (source: [docs/AdvancedFeatures.md](docs/AdvancedFeatures.md)) — describes each feature, how it was implemented, and the external API used.
 
 ---
 
